@@ -1,0 +1,142 @@
+[
+  {
+    "amendment_id": "A-0001",
+    "base_contract_id": "C-0001",
+    "vendor_id": "V001",
+    "vendor_name": "Meridian Packaging Co.",
+    "document_status": "PENDING_REVIEW",
+    "received_date": "2025-05-20",
+    "proposed_effective_date": "2025-06-01",
+    "changes": {
+      "type": "line_item_price_increase",
+      "currency": "USD",
+      "line_items": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_unit": "each",
+          "contract_unit_price": 1.7881,
+          "proposed_unit_price": 1.8686,
+          "change_pct": 4.5
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_unit": "each",
+          "contract_unit_price": 1.0632,
+          "proposed_unit_price": 1.111,
+          "change_pct": 4.5
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_unit": "lb",
+          "contract_unit_price": 1.4029,
+          "proposed_unit_price": 1.466,
+          "change_pct": 4.5
+        }
+      ]
+    },
+    "expected_review_flags": [
+      "4.5% increase conflicts with active price lock",
+      "No approved exception or signed acceptance supplied"
+    ],
+    "demo_note": "Primary demo: compare this incoming amendment with contract C-0001 and the historical invoices."
+  },
+  {
+    "amendment_id": "A-0002",
+    "base_contract_id": "C-0003",
+    "vendor_id": "V003",
+    "vendor_name": "Northwind Electronics GmbH",
+    "document_status": "PENDING_REVIEW",
+    "received_date": "2025-04-20",
+    "proposed_effective_date": "2025-05-01",
+    "changes": {
+      "type": "shipping_and_payment_terms_change",
+      "currency": "EUR",
+      "previous_incoterm": "DDP",
+      "proposed_incoterm": "EXW",
+      "previous_freight_billed_separately": false,
+      "proposed_freight_billed_separately": true,
+      "proposed_freight_pct_of_subtotal": 3.9,
+      "previous_payment_terms_days": 45,
+      "proposed_payment_terms_days": 30
+    },
+    "expected_review_flags": [
+      "Freight responsibility shifts from vendor to buyer",
+      "New 3.9% freight charge proposed",
+      "Payment period shortened by 15 days"
+    ]
+  },
+  {
+    "amendment_id": "A-0003",
+    "base_contract_id": "C-0006",
+    "vendor_id": "V006",
+    "vendor_name": "Atlas Janitorial Co.",
+    "document_status": "PENDING_REVIEW",
+    "received_date": "2024-11-20",
+    "proposed_effective_date": "2024-12-01",
+    "changes": {
+      "type": "new_fees",
+      "currency": "USD",
+      "proposed_fees": [
+        {
+          "fee_type": "fuel_surcharge",
+          "calculation": "indexed_to_brent_crude",
+          "value": "variable"
+        },
+        {
+          "fee_type": "environmental_levy",
+          "calculation": "percentage_of_subtotal",
+          "value_pct": 0.69
+        }
+      ],
+      "previous_permitted_fee_types": []
+    },
+    "expected_review_flags": [
+      "Two new fee types are proposed",
+      "Check whether fees are permitted and whether the index/calculation is defined"
+    ]
+  },
+  {
+    "amendment_id": "A-0004",
+    "base_contract_id": "C-0008",
+    "vendor_id": "V008",
+    "vendor_name": "Pioneer Safety Ltd",
+    "document_status": "PENDING_REVIEW",
+    "received_date": "2024-12-20",
+    "proposed_effective_date": "2025-01-01",
+    "changes": {
+      "type": "line_item_price_increase",
+      "currency": "GBP",
+      "increase_method": "staged",
+      "total_change_pct": 4.7,
+      "ramp_period_months": 9,
+      "line_items": [
+        {
+          "sku": "SAF-VEST",
+          "contract_unit": "each",
+          "contract_unit_price": 4.3958,
+          "proposed_unit_price": 4.6024,
+          "change_pct": 4.7
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_unit": "each",
+          "contract_unit_price": 3.2968,
+          "proposed_unit_price": 3.4517,
+          "change_pct": 4.7
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_unit": "each",
+          "contract_unit_price": 12.2574,
+          "proposed_unit_price": 12.8335,
+          "change_pct": 4.7
+        }
+      ]
+    },
+    "expected_review_flags": [
+      "Cumulative increase of 4.7% across nine months",
+      "Compare proposed increase with the contract price-lock and escalation clauses"
+    ],
+    "demo_note": "Use this to demonstrate that small staged increases can add up over time."
+  }
+]

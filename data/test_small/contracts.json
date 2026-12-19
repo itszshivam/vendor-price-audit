@@ -1,0 +1,826 @@
+[
+  {
+    "contract_id": "C-0001",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V001",
+      "name": "Meridian Packaging Co.",
+      "country": "US",
+      "category": "Packaging"
+    },
+    "effective_date": "2024-03-01",
+    "end_date": "2027-02-28",
+    "currency": "USD",
+    "payment_terms_days": 60,
+    "incoterm": "EXW",
+    "freight_billed_separately": true,
+    "max_freight_pct_of_subtotal": 3.5,
+    "permitted_fee_types": [
+      "freight"
+    ],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2024-03-01",
+      "end_date": "2027-02-28"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "PKG-BOX-L",
+        "description": "Corrugated shipping box, large",
+        "unit": "each",
+        "unit_price": 1.7881,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 1.7881,
+          "unit_price_per_base_unit_usd": 1.7881,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "PKG-TAPE",
+        "description": "Packing tape 48mm x 100m",
+        "unit": "each",
+        "unit_price": 1.0632,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 1.0632,
+          "unit_price_per_base_unit_usd": 1.0632,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "PKG-STRETCH",
+        "description": "Stretch wrap film 500mm",
+        "unit": "lb",
+        "unit_price": 1.4029,
+        "normalized": {
+          "unit": "lb",
+          "base_unit": "kg",
+          "base_units_per_unit": 0.45359237,
+          "unit_price_per_base_unit": 3.092865,
+          "unit_price_per_base_unit_usd": 3.092865,
+          "fx_rate_to_usd": 1.0
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in USD from 2024-03-01 through 2027-02-28. Any increase requires 90 days' written notice and a signed amendment.",
+      "Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately.",
+      "Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced.",
+      "Payment terms: net 60 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in USD from 2024-03-01 through 2027-02-28. Any increase requires 90 days' written notice and a signed amendment. Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately. Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced. Payment terms: net 60 days from invoice date."
+  },
+  {
+    "contract_id": "C-0002",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V002",
+      "name": "Apex Materials LLC",
+      "country": "US",
+      "category": "Materials"
+    },
+    "effective_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "currency": "USD",
+    "payment_terms_days": 30,
+    "incoterm": "EXW",
+    "freight_billed_separately": true,
+    "max_freight_pct_of_subtotal": 3.5,
+    "permitted_fee_types": [
+      "freight"
+    ],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2024-01-01",
+      "end_date": "2026-12-31"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "RAW-STEEL",
+        "description": "Cold-rolled steel sheet",
+        "unit": "lb",
+        "unit_price": 0.4687,
+        "normalized": {
+          "unit": "lb",
+          "base_unit": "kg",
+          "base_units_per_unit": 0.45359237,
+          "unit_price_per_base_unit": 1.033307,
+          "unit_price_per_base_unit_usd": 1.033307,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "RAW-RESIN",
+        "description": "HDPE plastic resin",
+        "unit": "kg",
+        "unit_price": 1.362,
+        "normalized": {
+          "unit": "kg",
+          "base_unit": "kg",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 1.362,
+          "unit_price_per_base_unit_usd": 1.362,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "RAW-ALUM",
+        "description": "Aluminium ingot 99.7%",
+        "unit": "lb",
+        "unit_price": 1.1078,
+        "normalized": {
+          "unit": "lb",
+          "base_unit": "kg",
+          "base_units_per_unit": 0.45359237,
+          "unit_price_per_base_unit": 2.442281,
+          "unit_price_per_base_unit_usd": 2.442281,
+          "fx_rate_to_usd": 1.0
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in USD from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment.",
+      "Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately.",
+      "Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced.",
+      "Payment terms: net 30 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in USD from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment. Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately. Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced. Payment terms: net 30 days from invoice date."
+  },
+  {
+    "contract_id": "C-0003",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V003",
+      "name": "Northwind Electronics GmbH",
+      "country": "DE",
+      "category": "Electronics"
+    },
+    "effective_date": "2023-07-01",
+    "end_date": "2026-06-30",
+    "currency": "EUR",
+    "payment_terms_days": 45,
+    "incoterm": "DDP",
+    "freight_billed_separately": false,
+    "max_freight_pct_of_subtotal": 0.0,
+    "permitted_fee_types": [],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2023-07-01",
+      "end_date": "2026-06-30"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "ELE-CABLE",
+        "description": "USB-C cable 1m",
+        "unit": "dozen",
+        "unit_price": 15.53,
+        "normalized": {
+          "unit": "dozen",
+          "base_unit": "each",
+          "base_units_per_unit": 12.0,
+          "unit_price_per_base_unit": 1.294167,
+          "unit_price_per_base_unit_usd": 1.432234,
+          "fx_rate_to_usd": 1.106684
+        }
+      },
+      {
+        "sku": "ELE-PCB",
+        "description": "4-layer PCB, 100x80mm",
+        "unit": "each",
+        "unit_price": 4.5536,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 4.5536,
+          "unit_price_per_base_unit_usd": 5.039396,
+          "fx_rate_to_usd": 1.106684
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in EUR from 2023-07-01 through 2026-06-30. Any increase requires 90 days' written notice and a signed amendment.",
+      "Delivery Duty Paid: vendor bears all freight, insurance and duties. No separate freight charges.",
+      "No fees, surcharges or levies other than the Schedule A unit prices may be invoiced.",
+      "Payment terms: net 45 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in EUR from 2023-07-01 through 2026-06-30. Any increase requires 90 days' written notice and a signed amendment. Delivery Duty Paid: vendor bears all freight, insurance and duties. No separate freight charges. No fees, surcharges or levies other than the Schedule A unit prices may be invoiced. Payment terms: net 45 days from invoice date."
+  },
+  {
+    "contract_id": "C-0004",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V004",
+      "name": "Summit Chemicals Pvt Ltd",
+      "country": "IN",
+      "category": "Chemicals"
+    },
+    "effective_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "currency": "INR",
+    "payment_terms_days": 45,
+    "incoterm": "EXW",
+    "freight_billed_separately": true,
+    "max_freight_pct_of_subtotal": 3.5,
+    "permitted_fee_types": [
+      "freight"
+    ],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2024-01-01",
+      "end_date": "2026-12-31"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "CHM-LUBE",
+        "description": "Machine lubricant",
+        "unit": "l",
+        "unit_price": 327.7756,
+        "normalized": {
+          "unit": "l",
+          "base_unit": "l",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 327.7756,
+          "unit_price_per_base_unit_usd": 3.943796,
+          "fx_rate_to_usd": 0.012032
+        }
+      },
+      {
+        "sku": "CHM-ADH",
+        "description": "Structural adhesive",
+        "unit": "l",
+        "unit_price": 503.6552,
+        "normalized": {
+          "unit": "l",
+          "base_unit": "l",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 503.6552,
+          "unit_price_per_base_unit_usd": 6.059979,
+          "fx_rate_to_usd": 0.012032
+        }
+      },
+      {
+        "sku": "CHM-SOLV",
+        "description": "Industrial solvent",
+        "unit": "l",
+        "unit_price": 191.8686,
+        "normalized": {
+          "unit": "l",
+          "base_unit": "l",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 191.8686,
+          "unit_price_per_base_unit_usd": 2.308563,
+          "fx_rate_to_usd": 0.012032
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in INR from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment.",
+      "Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately.",
+      "Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced.",
+      "Payment terms: net 45 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in INR from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment. Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately. Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced. Payment terms: net 45 days from invoice date."
+  },
+  {
+    "contract_id": "C-0005",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V005",
+      "name": "Blue Ridge Office Supply Ltd",
+      "country": "GB",
+      "category": "Office Supply"
+    },
+    "effective_date": "2023-10-01",
+    "end_date": "2026-09-30",
+    "currency": "GBP",
+    "payment_terms_days": 60,
+    "incoterm": "CIF",
+    "freight_billed_separately": false,
+    "max_freight_pct_of_subtotal": 0.0,
+    "permitted_fee_types": [],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2023-10-01",
+      "end_date": "2026-09-30"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "OFF-PAPER",
+        "description": "A4 copier paper, ream",
+        "unit": "dozen",
+        "unit_price": 46.2796,
+        "normalized": {
+          "unit": "dozen",
+          "base_unit": "each",
+          "base_units_per_unit": 12.0,
+          "unit_price_per_base_unit": 3.856633,
+          "unit_price_per_base_unit_usd": 4.695197,
+          "fx_rate_to_usd": 1.217434
+        }
+      },
+      {
+        "sku": "OFF-TONER",
+        "description": "Laser toner cartridge",
+        "unit": "each",
+        "unit_price": 62.4408,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 62.4408,
+          "unit_price_per_base_unit_usd": 76.017553,
+          "fx_rate_to_usd": 1.217434
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in GBP from 2023-10-01 through 2026-09-30. Any increase requires 90 days' written notice and a signed amendment.",
+      "Cost, Insurance and Freight: vendor pays freight and insurance to the buyer's port. No separate freight charges.",
+      "No fees, surcharges or levies other than the Schedule A unit prices may be invoiced.",
+      "Payment terms: net 60 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in GBP from 2023-10-01 through 2026-09-30. Any increase requires 90 days' written notice and a signed amendment. Cost, Insurance and Freight: vendor pays freight and insurance to the buyer's port. No separate freight charges. No fees, surcharges or levies other than the Schedule A unit prices may be invoiced. Payment terms: net 60 days from invoice date."
+  },
+  {
+    "contract_id": "C-0006",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V006",
+      "name": "Atlas Janitorial Co.",
+      "country": "US",
+      "category": "Janitorial"
+    },
+    "effective_date": "2023-10-01",
+    "end_date": "2026-09-30",
+    "currency": "USD",
+    "payment_terms_days": 30,
+    "incoterm": "CIF",
+    "freight_billed_separately": false,
+    "max_freight_pct_of_subtotal": 0.0,
+    "permitted_fee_types": [],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2023-10-01",
+      "end_date": "2026-09-30"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "JAN-GLOVE",
+        "description": "Nitrile gloves (pair)",
+        "unit": "dozen",
+        "unit_price": 1.3659,
+        "normalized": {
+          "unit": "dozen",
+          "base_unit": "each",
+          "base_units_per_unit": 12.0,
+          "unit_price_per_base_unit": 0.113825,
+          "unit_price_per_base_unit_usd": 0.113825,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "JAN-WIPE",
+        "description": "Disinfectant wipes tub",
+        "unit": "dozen",
+        "unit_price": 23.9041,
+        "normalized": {
+          "unit": "dozen",
+          "base_unit": "each",
+          "base_units_per_unit": 12.0,
+          "unit_price_per_base_unit": 1.992008,
+          "unit_price_per_base_unit_usd": 1.992008,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "JAN-DETER",
+        "description": "Industrial detergent",
+        "unit": "gal",
+        "unit_price": 6.8224,
+        "normalized": {
+          "unit": "gal",
+          "base_unit": "l",
+          "base_units_per_unit": 3.785411784,
+          "unit_price_per_base_unit": 1.802287,
+          "unit_price_per_base_unit_usd": 1.802287,
+          "fx_rate_to_usd": 1.0
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in USD from 2023-10-01 through 2026-09-30. Any increase requires 90 days' written notice and a signed amendment.",
+      "Cost, Insurance and Freight: vendor pays freight and insurance to the buyer's port. No separate freight charges.",
+      "No fees, surcharges or levies other than the Schedule A unit prices may be invoiced.",
+      "Payment terms: net 30 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in USD from 2023-10-01 through 2026-09-30. Any increase requires 90 days' written notice and a signed amendment. Cost, Insurance and Freight: vendor pays freight and insurance to the buyer's port. No separate freight charges. No fees, surcharges or levies other than the Schedule A unit prices may be invoiced. Payment terms: net 30 days from invoice date."
+  },
+  {
+    "contract_id": "C-0008",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V008",
+      "name": "Pioneer Safety Ltd",
+      "country": "GB",
+      "category": "Safety"
+    },
+    "effective_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "currency": "GBP",
+    "payment_terms_days": 60,
+    "incoterm": "EXW",
+    "freight_billed_separately": true,
+    "max_freight_pct_of_subtotal": 3.5,
+    "permitted_fee_types": [
+      "freight"
+    ],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2024-01-01",
+      "end_date": "2026-12-31"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "SAF-VEST",
+        "description": "Hi-vis vest",
+        "unit": "each",
+        "unit_price": 4.3958,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 4.3958,
+          "unit_price_per_base_unit_usd": 5.583387,
+          "fx_rate_to_usd": 1.270164
+        }
+      },
+      {
+        "sku": "SAF-GOGGLE",
+        "description": "Safety goggles",
+        "unit": "each",
+        "unit_price": 3.2968,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 3.2968,
+          "unit_price_per_base_unit_usd": 4.187477,
+          "fx_rate_to_usd": 1.270164
+        }
+      },
+      {
+        "sku": "SAF-HELMET",
+        "description": "Hard hat",
+        "unit": "each",
+        "unit_price": 12.2574,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 12.2574,
+          "unit_price_per_base_unit_usd": 15.568908,
+          "fx_rate_to_usd": 1.270164
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in GBP from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment.",
+      "Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately.",
+      "Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced.",
+      "Payment terms: net 60 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in GBP from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment. Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately. Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced. Payment terms: net 60 days from invoice date."
+  },
+  {
+    "contract_id": "C-0012",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V012",
+      "name": "Ironclad Materials Co.",
+      "country": "US",
+      "category": "Materials"
+    },
+    "effective_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "currency": "USD",
+    "payment_terms_days": 60,
+    "incoterm": "CIF",
+    "freight_billed_separately": false,
+    "max_freight_pct_of_subtotal": 0.0,
+    "permitted_fee_types": [],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2024-01-01",
+      "end_date": "2026-12-31"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "RAW-STEEL",
+        "description": "Cold-rolled steel sheet",
+        "unit": "lb",
+        "unit_price": 0.5103,
+        "normalized": {
+          "unit": "lb",
+          "base_unit": "kg",
+          "base_units_per_unit": 0.45359237,
+          "unit_price_per_base_unit": 1.125019,
+          "unit_price_per_base_unit_usd": 1.125019,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "RAW-RESIN",
+        "description": "HDPE plastic resin",
+        "unit": "kg",
+        "unit_price": 1.4831,
+        "normalized": {
+          "unit": "kg",
+          "base_unit": "kg",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 1.4831,
+          "unit_price_per_base_unit_usd": 1.4831,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "RAW-ALUM",
+        "description": "Aluminium ingot 99.7%",
+        "unit": "kg",
+        "unit_price": 2.6594,
+        "normalized": {
+          "unit": "kg",
+          "base_unit": "kg",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 2.6594,
+          "unit_price_per_base_unit_usd": 2.6594,
+          "fx_rate_to_usd": 1.0
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in USD from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment.",
+      "Cost, Insurance and Freight: vendor pays freight and insurance to the buyer's port. No separate freight charges.",
+      "No fees, surcharges or levies other than the Schedule A unit prices may be invoiced.",
+      "Payment terms: net 60 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in USD from 2024-01-01 through 2026-12-31. Any increase requires 90 days' written notice and a signed amendment. Cost, Insurance and Freight: vendor pays freight and insurance to the buyer's port. No separate freight charges. No fees, surcharges or levies other than the Schedule A unit prices may be invoiced. Payment terms: net 60 days from invoice date."
+  },
+  {
+    "contract_id": "C-0026",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V026",
+      "name": "Pinnacle Janitorial Inc.",
+      "country": "CA",
+      "category": "Janitorial"
+    },
+    "effective_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "currency": "CAD",
+    "payment_terms_days": 45,
+    "incoterm": "EXW",
+    "freight_billed_separately": true,
+    "max_freight_pct_of_subtotal": 3.5,
+    "permitted_fee_types": [
+      "freight"
+    ],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2024-01-01",
+      "end_date": "2024-12-31"
+    },
+    "post_lock_max_annual_increase_pct": 2.89,
+    "post_lock_escalation_index": "US CPI-U (BLS), capped at 4%",
+    "line_items": [
+      {
+        "sku": "JAN-DETER",
+        "description": "Industrial detergent",
+        "unit": "l",
+        "unit_price": 2.718,
+        "normalized": {
+          "unit": "l",
+          "base_unit": "l",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 2.718,
+          "unit_price_per_base_unit_usd": 2.024883,
+          "fx_rate_to_usd": 0.74499
+        }
+      },
+      {
+        "sku": "JAN-GLOVE",
+        "description": "Nitrile gloves (pair)",
+        "unit": "dozen",
+        "unit_price": 2.0599,
+        "normalized": {
+          "unit": "dozen",
+          "base_unit": "each",
+          "base_units_per_unit": 12.0,
+          "unit_price_per_base_unit": 0.171658,
+          "unit_price_per_base_unit_usd": 0.127884,
+          "fx_rate_to_usd": 0.74499
+        }
+      },
+      {
+        "sku": "JAN-WIPE",
+        "description": "Disinfectant wipes tub",
+        "unit": "dozen",
+        "unit_price": 36.0486,
+        "normalized": {
+          "unit": "dozen",
+          "base_unit": "each",
+          "base_units_per_unit": 12.0,
+          "unit_price_per_base_unit": 3.00405,
+          "unit_price_per_base_unit_usd": 2.237987,
+          "fx_rate_to_usd": 0.74499
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in CAD from 2024-01-01 through 2024-12-31. Any increase requires 90 days' written notice and a signed amendment.",
+      "After 2024-12-31, annual price increases are limited to the lesser of the change in US CPI-U (All items, Dec-over-Dec) and 4%, i.e. 2.89% for 2025.",
+      "Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately.",
+      "Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced.",
+      "Payment terms: net 45 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in CAD from 2024-01-01 through 2024-12-31. Any increase requires 90 days' written notice and a signed amendment. After 2024-12-31, annual price increases are limited to the lesser of the change in US CPI-U (All items, Dec-over-Dec) and 4%, i.e. 2.89% for 2025. Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately. Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced. Payment terms: net 45 days from invoice date."
+  },
+  {
+    "contract_id": "C-0037",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V037",
+      "name": "Cascade Foods Inc.",
+      "country": "US",
+      "category": "Foods"
+    },
+    "effective_date": "2023-07-01",
+    "end_date": "2026-06-30",
+    "currency": "USD",
+    "payment_terms_days": 45,
+    "incoterm": "EXW",
+    "freight_billed_separately": true,
+    "max_freight_pct_of_subtotal": 3.5,
+    "permitted_fee_types": [
+      "freight"
+    ],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2023-07-01",
+      "end_date": "2024-12-31"
+    },
+    "post_lock_max_annual_increase_pct": 2.89,
+    "post_lock_escalation_index": "US CPI-U (BLS), capped at 4%",
+    "line_items": [
+      {
+        "sku": "FOD-SUGAR",
+        "description": "Granulated sugar",
+        "unit": "lb",
+        "unit_price": 0.391,
+        "normalized": {
+          "unit": "lb",
+          "base_unit": "kg",
+          "base_units_per_unit": 0.45359237,
+          "unit_price_per_base_unit": 0.862007,
+          "unit_price_per_base_unit_usd": 0.862007,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "FOD-COFFEE",
+        "description": "Coffee beans",
+        "unit": "lb",
+        "unit_price": 3.4498,
+        "normalized": {
+          "unit": "lb",
+          "base_unit": "kg",
+          "base_units_per_unit": 0.45359237,
+          "unit_price_per_base_unit": 7.605507,
+          "unit_price_per_base_unit_usd": 7.605507,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "FOD-WATER",
+        "description": "Bottled water",
+        "unit": "gal",
+        "unit_price": 1.3435,
+        "normalized": {
+          "unit": "gal",
+          "base_unit": "l",
+          "base_units_per_unit": 3.785411784,
+          "unit_price_per_base_unit": 0.354915,
+          "unit_price_per_base_unit_usd": 0.354915,
+          "fx_rate_to_usd": 1.0
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in USD from 2023-07-01 through 2024-12-31. Any increase requires 90 days' written notice and a signed amendment.",
+      "After 2024-12-31, annual price increases are limited to the lesser of the change in US CPI-U (All items, Dec-over-Dec) and 4%, i.e. 2.89% for 2025.",
+      "Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately.",
+      "Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced.",
+      "Payment terms: net 45 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in USD from 2023-07-01 through 2024-12-31. Any increase requires 90 days' written notice and a signed amendment. After 2024-12-31, annual price increases are limited to the lesser of the change in US CPI-U (All items, Dec-over-Dec) and 4%, i.e. 2.89% for 2025. Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately. Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced. Payment terms: net 45 days from invoice date."
+  },
+  {
+    "contract_id": "C-0041",
+    "version": 1,
+    "vendor": {
+      "vendor_id": "V041",
+      "name": "Glacier Packaging Inc.",
+      "country": "US",
+      "category": "Packaging"
+    },
+    "effective_date": "2024-03-01",
+    "end_date": "2027-02-28",
+    "currency": "USD",
+    "payment_terms_days": 60,
+    "incoterm": "EXW",
+    "freight_billed_separately": true,
+    "max_freight_pct_of_subtotal": 3.5,
+    "permitted_fee_types": [
+      "freight"
+    ],
+    "price_lock": {
+      "enabled": true,
+      "start_date": "2024-03-01",
+      "end_date": "2027-02-28"
+    },
+    "post_lock_max_annual_increase_pct": 0.0,
+    "post_lock_escalation_index": null,
+    "line_items": [
+      {
+        "sku": "PKG-BOX-L",
+        "description": "Corrugated shipping box, large",
+        "unit": "each",
+        "unit_price": 1.9299,
+        "normalized": {
+          "unit": "each",
+          "base_unit": "each",
+          "base_units_per_unit": 1.0,
+          "unit_price_per_base_unit": 1.9299,
+          "unit_price_per_base_unit_usd": 1.9299,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "PKG-STRETCH",
+        "description": "Stretch wrap film 500mm",
+        "unit": "lb",
+        "unit_price": 1.5142,
+        "normalized": {
+          "unit": "lb",
+          "base_unit": "kg",
+          "base_units_per_unit": 0.45359237,
+          "unit_price_per_base_unit": 3.33824,
+          "unit_price_per_base_unit_usd": 3.33824,
+          "fx_rate_to_usd": 1.0
+        }
+      },
+      {
+        "sku": "PKG-TAPE",
+        "description": "Packing tape 48mm x 100m",
+        "unit": "dozen",
+        "unit_price": 13.77,
+        "normalized": {
+          "unit": "dozen",
+          "base_unit": "each",
+          "base_units_per_unit": 12.0,
+          "unit_price_per_base_unit": 1.1475,
+          "unit_price_per_base_unit_usd": 1.1475,
+          "fx_rate_to_usd": 1.0
+        }
+      }
+    ],
+    "clauses": [
+      "Unit prices in Schedule A are fixed in USD from 2024-03-01 through 2027-02-28. Any increase requires 90 days' written notice and a signed amendment.",
+      "Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately.",
+      "Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced.",
+      "Payment terms: net 60 days from invoice date."
+    ],
+    "contract_text": "Unit prices in Schedule A are fixed in USD from 2024-03-01 through 2027-02-28. Any increase requires 90 days' written notice and a signed amendment. Ex Works: buyer arranges and pays freight from the vendor's premises; freight may be invoiced separately. Freight may be invoiced separately up to 3.5% of the invoice subtotal; no other fees, surcharges or levies may be invoiced. Payment terms: net 60 days from invoice date."
+  }
+]

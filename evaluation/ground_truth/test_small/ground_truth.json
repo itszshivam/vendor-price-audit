@@ -1,0 +1,5335 @@
+{
+  "seed": 42,
+  "data_sources": {
+    "fx": "Federal Reserve H.10 monthly averages (real)",
+    "cpi": "US BLS CPI-U (real)",
+    "brent": "US EIA Brent crude (real)",
+    "vendors_contracts_invoices": "synthetic, anchored to the real series above"
+  },
+  "price_tolerance_pct": 0.05,
+  "headline_demo_case": {
+    "vendor_id": "V001",
+    "invoice_id": "V001-INV-00008",
+    "expected_alert": "Warning! Meridian Packaging Co. increased its base rate by 4.5% compared with contract C-0001 (effective 2024-03-01), violating the agreed price lock through 2027-02-28."
+  },
+  "summary": {
+    "invoices": 196,
+    "violating_invoices": 68,
+    "benign_trap_invoices": 7,
+    "invoices_by_scenario": {
+      "none": 116,
+      "hidden_fee": 17,
+      "creeping_price_hike": 14,
+      "escalation_exceeds_cap": 13,
+      "unit_change_hidden_hike": 16,
+      "currency_markup": 5,
+      "legit_escalation": 4,
+      "shipping_terms_change": 4,
+      "sudden_price_hike": 4,
+      "unit_change_equivalent": 3
+    }
+  },
+  "vendor_scenarios": [
+    {
+      "vendor_id": "V001",
+      "vendor_name": "Meridian Packaging Co.",
+      "contract_id": "C-0001",
+      "scenario": "sudden_price_hike",
+      "onset_date": "2025-06-01",
+      "params": {
+        "pct": 4.5
+      },
+      "is_benign_trap": false,
+      "description": "Base rate jumps in one step above the locked contract price."
+    },
+    {
+      "vendor_id": "V002",
+      "vendor_name": "Apex Materials LLC",
+      "contract_id": "C-0002",
+      "scenario": "none",
+      "onset_date": null,
+      "params": {},
+      "is_benign_trap": false,
+      "description": "Clean vendor - invoices match the contract."
+    },
+    {
+      "vendor_id": "V003",
+      "vendor_name": "Northwind Electronics GmbH",
+      "contract_id": "C-0003",
+      "scenario": "shipping_terms_change",
+      "onset_date": "2025-05-01",
+      "params": {
+        "freight_pct": 3.9,
+        "payment_terms_delta": -15
+      },
+      "is_benign_trap": false,
+      "description": "Contract is DDP/CIF (vendor pays freight) but invoices switch to EXW + freight charge; payment terms may shorten."
+    },
+    {
+      "vendor_id": "V004",
+      "vendor_name": "Summit Chemicals Pvt Ltd",
+      "contract_id": "C-0004",
+      "scenario": "none",
+      "onset_date": null,
+      "params": {},
+      "is_benign_trap": false,
+      "description": "Clean vendor - invoices match the contract."
+    },
+    {
+      "vendor_id": "V005",
+      "vendor_name": "Blue Ridge Office Supply Ltd",
+      "contract_id": "C-0005",
+      "scenario": "currency_markup",
+      "onset_date": "2025-03-01",
+      "params": {
+        "markup_pct": 3.0
+      },
+      "is_benign_trap": false,
+      "description": "Contract is in a foreign currency but invoices are in USD with an unfavourable FX markup."
+    },
+    {
+      "vendor_id": "V006",
+      "vendor_name": "Atlas Janitorial Co.",
+      "contract_id": "C-0006",
+      "scenario": "hidden_fee",
+      "onset_date": "2024-12-01",
+      "params": {
+        "fees": [
+          {
+            "type": "fuel_surcharge",
+            "description": "Fuel surcharge",
+            "mode": "pct_brent",
+            "value": null
+          },
+          {
+            "type": "environmental_levy",
+            "description": "Environmental levy",
+            "mode": "pct",
+            "value": 0.69
+          }
+        ]
+      },
+      "is_benign_trap": false,
+      "description": "Fees/surcharges not allowed by the contract start appearing on invoices."
+    },
+    {
+      "vendor_id": "V008",
+      "vendor_name": "Pioneer Safety Ltd",
+      "contract_id": "C-0008",
+      "scenario": "creeping_price_hike",
+      "onset_date": "2025-01-01",
+      "params": {
+        "total_pct": 4.7,
+        "ramp_months": 9
+      },
+      "is_benign_trap": false,
+      "description": "Prices rise a fraction each month (cumulative 3-5%) - hard to notice invoice by invoice."
+    },
+    {
+      "vendor_id": "V012",
+      "vendor_name": "Ironclad Materials Co.",
+      "contract_id": "C-0012",
+      "scenario": "unit_change_equivalent",
+      "onset_date": "2025-06-01",
+      "params": {},
+      "is_benign_trap": true,
+      "description": "BENIGN: vendor switches billing unit but the price is equivalent. Should NOT be flagged."
+    },
+    {
+      "vendor_id": "V026",
+      "vendor_name": "Pinnacle Janitorial Inc.",
+      "contract_id": "C-0026",
+      "scenario": "escalation_exceeds_cap",
+      "onset_date": "2025-01-01",
+      "params": {
+        "cap_pct": 2.89,
+        "cpi_yoy_pct": 2.89,
+        "pct": 5.7
+      },
+      "is_benign_trap": false,
+      "description": "Increase after price lock ends that exceeds the contract's allowed annual cap."
+    },
+    {
+      "vendor_id": "V037",
+      "vendor_name": "Cascade Foods Inc.",
+      "contract_id": "C-0037",
+      "scenario": "legit_escalation",
+      "onset_date": "2025-01-01",
+      "params": {
+        "cap_pct": 2.89,
+        "cpi_yoy_pct": 2.89,
+        "pct": 2.2
+      },
+      "is_benign_trap": true,
+      "description": "BENIGN: increase after price lock ends, within the contract's allowed annual cap. Should NOT be flagged."
+    },
+    {
+      "vendor_id": "V041",
+      "vendor_name": "Glacier Packaging Inc.",
+      "contract_id": "C-0041",
+      "scenario": "unit_change_hidden_hike",
+      "onset_date": "2025-02-01",
+      "params": {
+        "hike_pct": 4.0
+      },
+      "is_benign_trap": false,
+      "description": "Vendor switches billing unit (e.g. kg->lb) and hides a price increase inside the conversion."
+    }
+  ],
+  "invoice_labels": [
+    {
+      "invoice_id": "V006-INV-00001",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00001",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00001",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.4831,
+          "invoice_price_per_base_unit": 1.4831,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00001",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00001",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": -0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 62.4408,
+          "invoice_price_per_base_unit": 62.4408,
+          "deviation_pct": -0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00001",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00001",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-SOLV",
+          "contract_price_per_base_unit_in_invoice_ccy": 191.8686,
+          "invoice_price_per_base_unit": 191.8686,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00002",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00003",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00001",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.033307,
+          "invoice_price_per_base_unit": 1.033307,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00002",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00002",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00003",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00004",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": -0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00001",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-COFFEE",
+          "contract_price_per_base_unit_in_invoice_ccy": 7.605507,
+          "invoice_price_per_base_unit": 7.605507,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "FOD-SUGAR",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.862007,
+          "invoice_price_per_base_unit": 0.862007,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00003",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.3958,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00002",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.856633,
+          "invoice_price_per_base_unit": 3.856633,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00005",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": -0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": -0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": -0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00001",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.33824,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00002",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-SOLV",
+          "contract_price_per_base_unit_in_invoice_ccy": 191.8686,
+          "invoice_price_per_base_unit": 191.8686,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00002",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.6594,
+          "invoice_price_per_base_unit": 2.6594,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00004",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00002",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00002",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00005",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.3958,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00002",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00006",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00001",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.7881,
+          "invoice_price_per_base_unit": 1.7881,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00003",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00004",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00005",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00006",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00003",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.6594,
+          "invoice_price_per_base_unit": 2.6594,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.4831,
+          "invoice_price_per_base_unit": 1.4831,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00003",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.856633,
+          "invoice_price_per_base_unit": 3.856633,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00004",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.33824,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00007",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00007",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00003",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00003",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00006",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00008",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00002",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-SUGAR",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.862007,
+          "invoice_price_per_base_unit": 0.862007,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00005",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00003",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00006",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.33824,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00002",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.092865,
+          "invoice_price_per_base_unit": 3.092865,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.7881,
+          "invoice_price_per_base_unit": 1.7881,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00008",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.3958,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00009",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00007",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.33824,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00007",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00008",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00004",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.6594,
+          "invoice_price_per_base_unit": 2.6594,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00009",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00004",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00004",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": -0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.856633,
+          "invoice_price_per_base_unit": 3.856633,
+          "deviation_pct": -0.0
+        },
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 62.4408,
+          "invoice_price_per_base_unit": 62.4408,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00004",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00010",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": -0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00009",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00011",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": -0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": -0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00010",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": -0.0
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.3958,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00004",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00008",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.33824,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00003",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.092865,
+          "invoice_price_per_base_unit": 3.092865,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.0632,
+          "invoice_price_per_base_unit": 1.0632,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00005",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00005",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00012",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00009",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00005",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 62.4408,
+          "invoice_price_per_base_unit": 62.4408,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00011",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00012",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.3958,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00010",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00003",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-COFFEE",
+          "contract_price_per_base_unit_in_invoice_ccy": 7.605507,
+          "invoice_price_per_base_unit": 7.605507,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "FOD-SUGAR",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.862007,
+          "invoice_price_per_base_unit": 0.862007,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00011",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00005",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.6594,
+          "invoice_price_per_base_unit": 2.6594,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00010",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00013",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00013",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00005",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.033307,
+          "invoice_price_per_base_unit": 1.033307,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00014",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00004",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.0632,
+          "invoice_price_per_base_unit": 1.0632,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.7881,
+          "invoice_price_per_base_unit": 1.7881,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00012",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00015",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": -0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": -0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00011",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.33824,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00012",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.33824,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00006",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00013",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00014",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00006",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": -0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 62.4408,
+          "invoice_price_per_base_unit": 62.4408,
+          "deviation_pct": -0.0
+        },
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.856633,
+          "invoice_price_per_base_unit": 3.856633,
+          "deviation_pct": -0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00006",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00015",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00006",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-SOLV",
+          "contract_price_per_base_unit_in_invoice_ccy": 191.8686,
+          "invoice_price_per_base_unit": 191.8686,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00014",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.3958,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.2968,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.2574,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00013",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1475,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00016",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.718,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.00405,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.171658,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00004",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-SUGAR",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.862007,
+          "invoice_price_per_base_unit": 0.862007,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "FOD-COFFEE",
+          "contract_price_per_base_unit_in_invoice_ccy": 7.605507,
+          "invoice_price_per_base_unit": 7.605507,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00005",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.092865,
+          "invoice_price_per_base_unit": 3.092865,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.0632,
+          "invoice_price_per_base_unit": 1.0632,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00006",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.033307,
+          "invoice_price_per_base_unit": 1.033307,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00015",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 0.522,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.314,
+          "deviation_pct": 0.522
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.3214,
+          "deviation_pct": 0.522
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00016",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00017",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00016",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 0.522,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.3214,
+          "deviation_pct": 0.522
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.314,
+          "deviation_pct": 0.522
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00007",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00017",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.8729,
+          "deviation_pct": 5.699
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00007",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": -0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.856633,
+          "invoice_price_per_base_unit": 3.856633,
+          "deviation_pct": -0.0
+        },
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 62.4408,
+          "invoice_price_per_base_unit": 62.4408,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00007",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-SOLV",
+          "contract_price_per_base_unit_in_invoice_ccy": 191.8686,
+          "invoice_price_per_base_unit": 191.8686,
+          "deviation_pct": -0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00014",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00007",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.4831,
+          "invoice_price_per_base_unit": 1.4831,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00017",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 1.044,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.3312,
+          "deviation_pct": 1.043
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.4417,
+          "deviation_pct": 1.044
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.3854,
+          "deviation_pct": 1.044
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00006",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.0632,
+          "invoice_price_per_base_unit": 1.0632,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00007",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00018",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00018",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 1.566,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.4494,
+          "deviation_pct": 1.566
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.3484,
+          "deviation_pct": 1.565
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00018",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.8729,
+          "deviation_pct": 5.699
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00015",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00008",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "currency_markup",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock",
+        "billing_currency_changed"
+      ],
+      "max_price_deviation_pct": 3.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 80.631179,
+          "invoice_price_per_base_unit": 83.0501,
+          "deviation_pct": 3.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00019",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00019",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00005",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "legit_escalation",
+      "benign_change": true,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 2.2,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-SUGAR",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.862007,
+          "invoice_price_per_base_unit": 0.880967,
+          "deviation_pct": 2.2
+        },
+        {
+          "sku": "FOD-COFFEE",
+          "contract_price_per_base_unit_in_invoice_ccy": 7.605507,
+          "invoice_price_per_base_unit": 7.772838,
+          "deviation_pct": 2.2
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00016",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00017",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00020",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00008",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00008",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-SOLV",
+          "contract_price_per_base_unit_in_invoice_ccy": 191.8686,
+          "invoice_price_per_base_unit": 191.8686,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00008",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.6594,
+          "invoice_price_per_base_unit": 2.6594,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.4831,
+          "invoice_price_per_base_unit": 1.4831,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00021",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00007",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.0632,
+          "invoice_price_per_base_unit": 1.0632,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00008",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00020",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00022",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00018",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00021",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.8729,
+          "deviation_pct": 5.699
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00023",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00009",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.4831,
+          "invoice_price_per_base_unit": 1.4831,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00019",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 2.612,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.3829,
+          "deviation_pct": 2.612
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.5775,
+          "deviation_pct": 2.611
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00009",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "currency_markup",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock",
+        "billing_currency_changed"
+      ],
+      "max_price_deviation_pct": 3.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 83.410107,
+          "invoice_price_per_base_unit": 85.9124,
+          "deviation_pct": 3.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00009",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "shipping_terms_change",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee",
+        "shipping_terms_changed",
+        "payment_terms_changed"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "freight"
+      ],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00009",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00019",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00020",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 3.134,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.6415,
+          "deviation_pct": 3.134
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.5335,
+          "deviation_pct": 3.133
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00024",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00020",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00009",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.033307,
+          "invoice_price_per_base_unit": 1.033307,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00008",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "sudden_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.498,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.092865,
+          "invoice_price_per_base_unit": 3.231977,
+          "deviation_pct": 4.498
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.0632,
+          "invoice_price_per_base_unit": 1.111,
+          "deviation_pct": 4.496
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00025",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00006",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "legit_escalation",
+      "benign_change": true,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 2.203,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-SUGAR",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.862007,
+          "invoice_price_per_base_unit": 0.880967,
+          "deviation_pct": 2.2
+        },
+        {
+          "sku": "FOD-COFFEE",
+          "contract_price_per_base_unit_in_invoice_ccy": 7.605507,
+          "invoice_price_per_base_unit": 7.772838,
+          "deviation_pct": 2.2
+        },
+        {
+          "sku": "FOD-WATER",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.354915,
+          "invoice_price_per_base_unit": 0.362735,
+          "deviation_pct": 2.203
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00022",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.8729,
+          "deviation_pct": 5.699
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00021",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00010",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "unit_change_equivalent",
+      "benign_change": true,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.4831,
+          "invoice_price_per_base_unit": 1.4831,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.6594,
+          "invoice_price_per_base_unit": 2.659401,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00021",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 3.656,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.7055,
+          "deviation_pct": 3.656
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.5565,
+          "deviation_pct": 3.656
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.4173,
+          "deviation_pct": 3.655
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00010",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "shipping_terms_change",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee",
+        "shipping_terms_changed",
+        "payment_terms_changed"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "freight"
+      ],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00022",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 3.656,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.7055,
+          "deviation_pct": 3.656
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00010",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "currency_markup",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock",
+        "billing_currency_changed"
+      ],
+      "max_price_deviation_pct": 3.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 5.202528,
+          "invoice_price_per_base_unit": 5.358608,
+          "deviation_pct": 3.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00022",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00023",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 3.656,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.5565,
+          "deviation_pct": 3.656
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.7055,
+          "deviation_pct": 3.656
+        },
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.4173,
+          "deviation_pct": 3.655
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00010",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": -0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00023",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00026",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00023",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00027",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00028",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00024",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.178,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.4345,
+          "deviation_pct": 4.177
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.7695,
+          "deviation_pct": 4.178
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00009",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "sudden_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.502,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.7881,
+          "invoice_price_per_base_unit": 1.8686,
+          "deviation_pct": 4.502
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.092865,
+          "invoice_price_per_base_unit": 3.231977,
+          "deviation_pct": 4.498
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00010",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00024",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.699,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.8729,
+          "deviation_pct": 5.699
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00011",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "shipping_terms_change",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee",
+        "shipping_terms_changed",
+        "payment_terms_changed"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "freight"
+      ],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00007",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "legit_escalation",
+      "benign_change": true,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 2.203,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-SUGAR",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.862007,
+          "invoice_price_per_base_unit": 0.880967,
+          "deviation_pct": 2.2
+        },
+        {
+          "sku": "FOD-WATER",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.354915,
+          "invoice_price_per_base_unit": 0.362735,
+          "deviation_pct": 2.203
+        },
+        {
+          "sku": "FOD-COFFEE",
+          "contract_price_per_base_unit_in_invoice_ccy": 7.605507,
+          "invoice_price_per_base_unit": 7.772838,
+          "deviation_pct": 2.2
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00024",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00025",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00011",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00011",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "unit_change_equivalent",
+      "benign_change": true,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.4831,
+          "invoice_price_per_base_unit": 1.4831,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.6594,
+          "invoice_price_per_base_unit": 2.659401,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00025",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00025",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.698,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.4517,
+          "deviation_pct": 4.698
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00011",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "currency_markup",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock",
+        "billing_currency_changed"
+      ],
+      "max_price_deviation_pct": 3.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 5.151104,
+          "invoice_price_per_base_unit": 5.305642,
+          "deviation_pct": 3.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00026",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.698,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.4517,
+          "deviation_pct": 4.698
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00029",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00027",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.7,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-GOGGLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.2968,
+          "invoice_price_per_base_unit": 3.4517,
+          "deviation_pct": 4.698
+        },
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.8335,
+          "deviation_pct": 4.7
+        },
+        {
+          "sku": "SAF-VEST",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.3958,
+          "invoice_price_per_base_unit": 4.6024,
+          "deviation_pct": 4.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00026",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.699,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.8729,
+          "deviation_pct": 5.699
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00011",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.033307,
+          "invoice_price_per_base_unit": 1.033307,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00010",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "sudden_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.498,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.092865,
+          "invoice_price_per_base_unit": 3.231977,
+          "deviation_pct": 4.498
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00030",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00026",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V003-INV-00012",
+      "vendor_id": "V003",
+      "contract_id": "C-0003",
+      "injected_scenario": "shipping_terms_change",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee",
+        "shipping_terms_changed",
+        "payment_terms_changed"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "freight"
+      ],
+      "line_deviations": [
+        {
+          "sku": "ELE-CABLE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.294167,
+          "invoice_price_per_base_unit": 1.294167,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "ELE-PCB",
+          "contract_price_per_base_unit_in_invoice_ccy": 4.5536,
+          "invoice_price_per_base_unit": 4.5536,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V012-INV-00012",
+      "vendor_id": "V012",
+      "contract_id": "C-0012",
+      "injected_scenario": "unit_change_equivalent",
+      "benign_change": true,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-STEEL",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.125019,
+          "invoice_price_per_base_unit": 1.125019,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V006-INV-00031",
+      "vendor_id": "V006",
+      "contract_id": "C-0006",
+      "injected_scenario": "hidden_fee",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "unauthorized_fee"
+      ],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [
+        "fuel_surcharge",
+        "environmental_levy"
+      ],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.992008,
+          "invoice_price_per_base_unit": 1.992008,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.113825,
+          "invoice_price_per_base_unit": 0.113825,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.802287,
+          "invoice_price_per_base_unit": 1.802287,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00027",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V008-INV-00028",
+      "vendor_id": "V008",
+      "contract_id": "C-0008",
+      "injected_scenario": "creeping_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.7,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "SAF-HELMET",
+          "contract_price_per_base_unit_in_invoice_ccy": 12.2574,
+          "invoice_price_per_base_unit": 12.8335,
+          "deviation_pct": 4.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00027",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.699,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-DETER",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.718,
+          "invoice_price_per_base_unit": 2.8729,
+          "deviation_pct": 5.699
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00028",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V004-INV-00012",
+      "vendor_id": "V004",
+      "contract_id": "C-0004",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "CHM-SOLV",
+          "contract_price_per_base_unit_in_invoice_ccy": 191.8686,
+          "invoice_price_per_base_unit": 191.8686,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-ADH",
+          "contract_price_per_base_unit_in_invoice_ccy": 503.6552,
+          "invoice_price_per_base_unit": 503.6552,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "CHM-LUBE",
+          "contract_price_per_base_unit_in_invoice_ccy": 327.7756,
+          "invoice_price_per_base_unit": 327.7756,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00028",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        }
+      ]
+    },
+    {
+      "invoice_id": "V005-INV-00012",
+      "vendor_id": "V005",
+      "contract_id": "C-0005",
+      "injected_scenario": "currency_markup",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock",
+        "billing_currency_changed"
+      ],
+      "max_price_deviation_pct": 3.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "OFF-TONER",
+          "contract_price_per_base_unit_in_invoice_ccy": 83.58875,
+          "invoice_price_per_base_unit": 86.0964,
+          "deviation_pct": 3.0
+        },
+        {
+          "sku": "OFF-PAPER",
+          "contract_price_per_base_unit_in_invoice_ccy": 5.162828,
+          "invoice_price_per_base_unit": 5.317717,
+          "deviation_pct": 3.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V002-INV-00012",
+      "vendor_id": "V002",
+      "contract_id": "C-0002",
+      "injected_scenario": "none",
+      "benign_change": false,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 0.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "RAW-RESIN",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.362,
+          "invoice_price_per_base_unit": 1.362,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "RAW-ALUM",
+          "contract_price_per_base_unit_in_invoice_ccy": 2.442281,
+          "invoice_price_per_base_unit": 2.442281,
+          "deviation_pct": 0.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V001-INV-00011",
+      "vendor_id": "V001",
+      "contract_id": "C-0001",
+      "injected_scenario": "sudden_price_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.502,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.7881,
+          "invoice_price_per_base_unit": 1.8686,
+          "deviation_pct": 4.502
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.0632,
+          "invoice_price_per_base_unit": 1.111,
+          "deviation_pct": 4.496
+        },
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.092865,
+          "invoice_price_per_base_unit": 3.231977,
+          "deviation_pct": 4.498
+        }
+      ]
+    },
+    {
+      "invoice_id": "V041-INV-00029",
+      "vendor_id": "V041",
+      "contract_id": "C-0041",
+      "injected_scenario": "unit_change_hidden_hike",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_lock"
+      ],
+      "max_price_deviation_pct": 4.0,
+      "allowed_increase_pct": 0.0,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "PKG-STRETCH",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.33824,
+          "invoice_price_per_base_unit": 3.471769,
+          "deviation_pct": 4.0
+        },
+        {
+          "sku": "PKG-BOX-L",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.9299,
+          "invoice_price_per_base_unit": 1.9299,
+          "deviation_pct": 0.0
+        },
+        {
+          "sku": "PKG-TAPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 1.1475,
+          "invoice_price_per_base_unit": 1.1934,
+          "deviation_pct": 4.0
+        }
+      ]
+    },
+    {
+      "invoice_id": "V037-INV-00008",
+      "vendor_id": "V037",
+      "contract_id": "C-0037",
+      "injected_scenario": "legit_escalation",
+      "benign_change": true,
+      "is_violation": false,
+      "violations": [],
+      "max_price_deviation_pct": 2.2,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "FOD-COFFEE",
+          "contract_price_per_base_unit_in_invoice_ccy": 7.605507,
+          "invoice_price_per_base_unit": 7.772838,
+          "deviation_pct": 2.2
+        }
+      ]
+    },
+    {
+      "invoice_id": "V026-INV-00029",
+      "vendor_id": "V026",
+      "contract_id": "C-0026",
+      "injected_scenario": "escalation_exceeds_cap",
+      "benign_change": false,
+      "is_violation": true,
+      "violations": [
+        "price_increase_beyond_allowed_escalation"
+      ],
+      "max_price_deviation_pct": 5.7,
+      "allowed_increase_pct": 2.89,
+      "unauthorized_fees": [],
+      "line_deviations": [
+        {
+          "sku": "JAN-WIPE",
+          "contract_price_per_base_unit_in_invoice_ccy": 3.00405,
+          "invoice_price_per_base_unit": 3.175283,
+          "deviation_pct": 5.7
+        },
+        {
+          "sku": "JAN-GLOVE",
+          "contract_price_per_base_unit_in_invoice_ccy": 0.171658,
+          "invoice_price_per_base_unit": 0.181442,
+          "deviation_pct": 5.7
+        }
+      ]
+    }
+  ]
+}
