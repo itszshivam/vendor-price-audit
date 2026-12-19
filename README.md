@@ -154,7 +154,8 @@ Built by a team of six for the Hindsight Hackathon.
 | [Aryan Addagiri](https://github.com/aryanwizz) | Data Pipeline | Data loading, validation, FX and unit standardization | `data_loader.py`, `data_validator.py`, `data_standardizer.py` |
 | [Sohan Gurlanka](https://github.com/sohangurlanka) | Detection Engine | Discrepancy detection, contract clause interpretation, amendment review | `discrepancy_engine.py`, `contract_interpreter.py`, `amendment_review.py` |
 | [Abhishek kumar](https://github.com/abhishekkumar240707) | Hindsight Memory | Retain/recall integration, vendor learning loop | `hindsight_memory.py` |
-| [Shivam Kumar](https://github.com/itszshivam) | Application Lead | Architecture, execution pipeline, dashboard, dispute emails, Band AI Desktop compatibility | API | Server Host 'RENDER' | `main.py`, `dashboard.py`, `dispute_email.py` |
+| [Shivam Kumar](https://github.com/itszshivam) | Application Lead | Architecture, execution pipeline, dashboard, dispute emails, Band AI Desktop compatibility 
+| API | Server Host 'RENDER' | `main.py`, `dashboard.py`, `dispute_email.py` |
 | [Sahithi Lasya](https://github.com/Sahithi2424) | Data Science / Evaluation | Metrics, trust scores, ground-truth evaluation | Frontend | `metrics.py`, `evaluation.py` |
 
 ## 🙏 Acknowledgements
