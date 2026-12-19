@@ -15,6 +15,13 @@ Companies buying from 50+ vendors routinely lose margin to subtle 1–5% price c
 
 ## Demo
 
+## 🚀 Live Demo
+
+**Try it here: [https://YOUR-APP-NAME.onrender.com](https://vendor-price-audit.onrender.com)**
+
+> The demo runs on **synthetic data** (50 vendors, 921 invoices) and is connected to a Hindsight memory bank.
+> It's hosted on Render's free tier, so the **first load can take 30-60 seconds** while the server wakes up. Please wait for it to load.
+
 ### Dashboard (connected to Hindsight)
 ![Dashboard](screenshots/dashboard.png)
 
