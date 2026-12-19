@@ -143,3 +143,21 @@ All workflows expose non-interactive CLI entrypoints (`main.py --mode <batch|das
 | `data_loader.py` / `data_validator.py` / `data_standardizer.py` | Data loading, structural validation, FX & unit normalization |
 | `discrepancy_engine.py` / `contract_interpreter.py` / `amendment_review.py` | Detection engine, clause extraction, and proposal review |
 | `evaluation.py` | Separate benchmark evaluator (never imported by runtime modules) |
+
+## 👥 Team
+
+Built by a team of six for the Hindsight Hackathon.
+
+| Member | Role | Responsibility | Key files |
+|---|---|---|---|
+| [Sai Karthik](https://github.com/SaiKarthik-09) | Cybersecurity | SHA-256 contract integrity, hash-chained audit log, RBAC, approval workflow, evidence packets | `CYBERSECURITY/` |
+| [Full Name](https://github.com/username) | Data Pipeline | Data loading, validation, FX and unit standardization | `data_loader.py`, `data_validator.py`, `data_standardizer.py` |
+| [Full Name](https://github.com/username) | Detection Engine | Discrepancy detection, contract clause interpretation, amendment review | `discrepancy_engine.py`, `contract_interpreter.py`, `amendment_review.py` |
+| [Full Name](https://github.com/username) | Hindsight Memory | Retain/recall integration, vendor learning loop | `hindsight_memory.py` |
+| [Shivam Kumar](https://github.com/itszshivam) | Application Lead | Architecture, execution pipeline, dashboard, dispute emails, Band AI Desktop compatibility | `main.py`, `dashboard.py`, `dispute_email.py` |
+| [Sahithi Lasya](https://github.com/Sahithi2424) | Data Science / Evaluation | Metrics, trust scores, ground-truth evaluation | `metrics.py`, `evaluation.py` |
+
+## 🙏 Acknowledgements
+
+- [Hindsight](https://hindsight.vectorize.io) by Vectorize for the agent memory platform and the hackathon
+- [Groq](https://groq.com) for fast LLM inference used in email drafting
